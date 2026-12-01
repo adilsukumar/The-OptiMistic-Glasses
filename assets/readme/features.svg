@@ -1,10 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 250" role="img" aria-labelledby="title desc">
-  <title id="title">Project capabilities</title><desc id="desc">Four cards highlight the voice assistant, Windows control, modular glasses direction and ISL interpreter.</desc>
-  <rect width="1200" height="250" rx="24" fill="#0E1116"/>
-  <g font-family="Segoe UI,Arial,sans-serif">
-    <g transform="translate(18 18)"><rect width="282" height="214" rx="18" fill="#171E29" stroke="#313B49"/><circle cx="43" cy="45" r="21" fill="#171E29"/><path d="M33 45h20m-10-10v20" stroke="#FF4081" stroke-width="3" stroke-linecap="round"/><text x="25" y="100" fill="#F8F8F3" font-size="20" font-weight="700">Voice assistant</text><text x="25" y="135" fill="#89929F" font-size="15">Online or local models,</text><text x="25" y="158" fill="#89929F" font-size="15">wake-word listening and</text><text x="25" y="181" fill="#89929F" font-size="15">spoken responses.</text></g>
-    <g transform="translate(314 18)"><rect width="282" height="214" rx="18" fill="#171E29" stroke="#313B49"/><circle cx="43" cy="45" r="21" fill="#171E29"/><path d="M33 50V39l10-6 10 6v11m-15 0v-8h10v8" fill="none" stroke="#BCFCF6" stroke-width="3" stroke-linejoin="round"/><text x="25" y="100" fill="#F8F8F3" font-size="20" font-weight="700">Windows control</text><text x="25" y="135" fill="#89929F" font-size="15">Open apps, dictate text,</text><text x="25" y="158" fill="#89929F" font-size="15">manage windows and media</text><text x="25" y="181" fill="#89929F" font-size="15">with voice commands.</text></g>
-    <g transform="translate(610 18)"><rect width="282" height="214" rx="18" fill="#171E29" stroke="#313B49"/><circle cx="43" cy="45" r="21" fill="#171E29"/><circle cx="43" cy="43" r="8" fill="none" stroke="#FF4081" stroke-width="3"/><path d="M29 58c3-10 25-10 28 0" fill="none" stroke="#FF4081" stroke-width="3" stroke-linecap="round"/><text x="25" y="100" fill="#F8F8F3" font-size="20" font-weight="700">Modular glasses</text><text x="25" y="135" fill="#89929F" font-size="15">Open hardware direction</text><text x="25" y="158" fill="#89929F" font-size="15">with Raspberry Pi 4/5</text><text x="25" y="181" fill="#89929F" font-size="15">and Bluetooth audio.</text></g>
-    <g transform="translate(906 18)"><rect width="276" height="214" rx="18" fill="#171E29" stroke="#313B49"/><circle cx="43" cy="45" r="21" fill="#171E29"/><path d="M34 40h7l8-7v24l-8-7h-7zM54 39c5 4 5 11 0 15m4-21c9 7 9 20 0 27" fill="none" stroke="#BCFCF6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="25" y="100" fill="#F8F8F3" font-size="20" font-weight="700">ISL interpreter</text><text x="25" y="135" fill="#89929F" font-size="15">541 signs, connected</text><text x="25" y="158" fill="#89929F" font-size="15">English and Hindi drafts,</text><text x="25" y="181" fill="#89929F" font-size="15">spoken aloud.</text></g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="240" viewBox="0 0 1120 240" role="img" aria-labelledby="t d">
+  <title id="t">Voice assistant. Desktop control. ISL interpreter.</title>
+  <desc id="d">Three project pillars in the same charcoal, hot pink and mint design language as the PoshanTrack README.</desc>
+  <rect width="1120" height="240" fill="#0E1116"/>
+  <g font-family="Bahnschrift,Arial,sans-serif">
+    <path d="M372 28V210M746 28V210" stroke="#313B49"/>
+    <g fill="#FF4081" font-size="53" font-weight="700"><text x="32" y="93">Voice</text><text x="405" y="93">Hands-free</text><text x="779" y="93">ISL</text></g>
+    <g fill="#F8F8F3" font-size="25"><text x="32" y="140">assistant</text><text x="405" y="140">computer control</text><text x="779" y="140">interpreter</text></g>
+    <g fill="#BCFCF6" font-size="16"><text x="32" y="187">Online or local models · speech in/out</text><text x="405" y="187">Supported Windows actions</text><text x="779" y="187">541 signs · English / Hindi speech</text></g>
   </g>
 </svg>

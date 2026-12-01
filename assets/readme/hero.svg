@@ -1,14 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
-  <title id="title">The OptiMistic Glasses</title>
-  <desc id="desc">A dark charcoal banner with cyan and pink line art suggesting glasses, hands and connected speech.</desc>
-  <defs><linearGradient id="glow" x1="0" x2="1"><stop stop-color="#FF4081"/><stop offset="1" stop-color="#BCFCF6"/></linearGradient><radialGradient id="halo"><stop stop-color="#171E29"/><stop offset="1" stop-color="#0E1116"/></radialGradient></defs>
-  <rect width="1200" height="360" rx="28" fill="url(#halo)"/>
-  <circle cx="1000" cy="180" r="185" fill="#171E29"/>
-  <path d="M754 136h102c18 0 31 13 31 31v42c0 18-13 31-31 31h-67c-26 0-43-19-43-44v-24c0-21 12-36 31-36Zm174 0h102c19 0 31 15 31 36v24c0 25-17 44-43 44h-67c-18 0-31-13-31-31v-42c0-18 13-31 31-31Zm-41 35h12" fill="none" stroke="url(#glow)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M838 286c18-17 29-35 35-54m100 54c-18-17-29-35-35-54M837 281l-24 17m160-12 21 12" fill="none" stroke="#BCFCF6" stroke-width="5" stroke-linecap="round"/>
-  <path d="M916 75h82m-41-41v82m79 14 18-17m-296 6-18-17" stroke="#FF4081" stroke-width="4" stroke-linecap="round" opacity=".8"/>
-  <text x="70" y="112" fill="#FF4081" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="4">VOICE ASSISTANCE · OPEN HARDWARE · ACCESSIBILITY</text>
-  <text x="66" y="190" fill="#F8F8F3" font-family="Segoe UI,Arial,sans-serif" font-size="52" font-weight="750">The OptiMistic Glasses</text>
-  <text x="70" y="239" fill="#89929F" font-family="Segoe UI,Arial,sans-serif" font-size="23">Hands-free assistance. More accessible communication.</text>
-  <rect x="70" y="276" width="126" height="4" rx="2" fill="#FF4081"/><rect x="200" y="276" width="80" height="4" rx="2" fill="#BCFCF6"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="540" viewBox="0 0 1120 540" role="img" aria-labelledby="t d">
+  <title id="t">The OptiMistic Glasses</title><desc id="d">Concept artwork for voice assistance and accessible communication, in PoshanTrack's charcoal, hot pink and mint palette.</desc>
+  <rect width="1120" height="540" fill="#0E1116"/>
+  <g font-family="Bahnschrift,Arial,sans-serif">
+    <text x="36" y="48" font-size="18" fill="#BCFCF6" letter-spacing="2">VOICE / OPEN HARDWARE / ACCESSIBILITY</text>
+    <text x="30" y="164" font-size="82" fill="#F8F8F3" font-weight="700" letter-spacing="-3">OptiMistic</text>
+    <text x="36" y="244" font-size="55" fill="#FF4081" font-weight="600">Glasses.</text>
+    <text x="36" y="312" font-size="48" fill="#FF4081" font-weight="600">A more natural interface.</text>
+    <text x="36" y="380" font-size="22" fill="#BCFCF6">Voice assistant · desktop actions · Indian Sign Language</text>
+    <text x="36" y="417" font-size="22" fill="#BCFCF6">Raspberry Pi experiments · modular wearable direction</text>
+    <text x="36" y="510" font-size="15" fill="#89929F">CONCEPT ART · NOT A FINISHED GLASSES PRODUCT</text>
+    <g transform="translate(790 265)">
+      <circle cx="105" cy="65" r="100" fill="#171E29" stroke="#BCFCF6" stroke-width="2"/>
+      <circle cx="105" cy="65" r="72" fill="none" stroke="#42505E"/>
+      <path d="M48 87 Q84 6 127 85 Q159 121 174 35" fill="none" stroke="#FF4081" stroke-width="8" stroke-linecap="round"/>
+      <path d="M44 72h38l9-17 17 37 13-24h48" fill="none" stroke="#BCFCF6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+      <circle cx="105" cy="65" r="5" fill="#F8F8F3"/>
+    </g>
+    <text x="802" y="485" font-size="13" fill="#89929F">VOICE WAVE · SIGNING PATH · COMPUTER</text>
+  </g>
 </svg>
