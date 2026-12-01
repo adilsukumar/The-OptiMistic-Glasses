@@ -136,4 +136,6 @@ server.py                              ISL web dashboard server
 
 </details>
 
+<p><picture><source media="(max-width: 600px)" srcset="assets/readme/closing-mobile.svg"/><img src="assets/readme/closing.svg" width="100%" alt="The OptiMistic Glasses: Speak naturally. Connect clearly. Voice assistance and accessible communication."/></picture></p>
+
 <p align="center"><a href="https://github.com/adilsukumar/The_OptiMistic_Glasses/issues">Discuss an improvement</a> · <a href="data/isl_master_vocabulary.json">Explore the ISL vocabulary</a> · <a href="https://www.adilsukumar.xyz/">Meet the builder</a></p>
