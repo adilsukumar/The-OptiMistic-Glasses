@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="760" viewBox="0 0 720 760" role="img" aria-labelledby="title desc">
-  <title id="title">From signing to connected speech</title><desc id="desc">Webcam frames pass through nearest-signer tracking and the ISL lexicon, then sentence synthesis and spoken English or Hindi.</desc><rect width="720" height="760" rx="30" fill="#17161D"/>
+  <title id="title">Voice assistant and wearable feature paths</title><desc id="desc">Voice reaches supported computer actions, while a separate camera path recognizes sign language. More wearable tools are future ideas.</desc><rect width="720" height="760" rx="30" fill="#17161D"/>
   <g font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">
-    <g><rect x="90" y="24" width="540" height="108" rx="20" fill="#26232E" stroke="#62D9E8" stroke-width="2"/><text x="360" y="66" fill="#62D9E8" font-size="18" font-weight="700">01 · CAMERA</text><text x="360" y="98" fill="#F7F2F8" font-size="23">Live frames</text></g>
+    <g><rect x="90" y="24" width="540" height="108" rx="20" fill="#26232E" stroke="#62D9E8" stroke-width="2"/><text x="360" y="66" fill="#62D9E8" font-size="18" font-weight="700">01 · VOICE</text><text x="360" y="98" fill="#F7F2F8" font-size="23">Mic + speech input</text></g>
     <path d="M360 143v15m-7-7 7 7 7-7" fill="none" stroke="#FF78AA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-    <g><rect x="90" y="170" width="540" height="108" rx="20" fill="#26232E" stroke="#FF78AA" stroke-width="2"/><text x="360" y="212" fill="#62D9E8" font-size="18" font-weight="700">02 · TRACK</text><text x="360" y="244" fill="#F7F2F8" font-size="23">Nearest signer</text></g>
+    <g><rect x="90" y="170" width="540" height="108" rx="20" fill="#26232E" stroke="#FF78AA" stroke-width="2"/><text x="360" y="212" fill="#62D9E8" font-size="18" font-weight="700">02 · ASSISTANT</text><text x="360" y="244" fill="#F7F2F8" font-size="23">Interpret request</text></g>
     <path d="M360 289v15m-7-7 7 7 7-7" fill="none" stroke="#62D9E8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-    <g><rect x="90" y="316" width="540" height="108" rx="20" fill="#26232E" stroke="#62D9E8" stroke-width="2"/><text x="360" y="358" fill="#62D9E8" font-size="18" font-weight="700">03 · RECOGNIZE</text><text x="360" y="390" fill="#F7F2F8" font-size="23">541-sign lexicon</text></g>
+    <g><rect x="90" y="316" width="540" height="108" rx="20" fill="#26232E" stroke="#62D9E8" stroke-width="2"/><text x="360" y="358" fill="#62D9E8" font-size="18" font-weight="700">03 · COMPUTER</text><text x="360" y="390" fill="#F7F2F8" font-size="23">Supported actions</text></g>
     <path d="M360 435v15m-7-7 7 7 7-7" fill="none" stroke="#FF78AA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-    <g><rect x="90" y="462" width="540" height="108" rx="20" fill="#26232E" stroke="#FF78AA" stroke-width="2"/><text x="360" y="504" fill="#62D9E8" font-size="18" font-weight="700">04 · SYNTHESIZE</text><text x="360" y="536" fill="#F7F2F8" font-size="23">English + Hindi</text></g>
+    <g><rect x="90" y="462" width="540" height="108" rx="20" fill="#26232E" stroke="#FF78AA" stroke-width="2"/><text x="360" y="504" fill="#62D9E8" font-size="18" font-weight="700">04 · CAMERA</text><text x="360" y="536" fill="#F7F2F8" font-size="23">ISL interpreter</text></g>
     <path d="M360 581v15m-7-7 7 7 7-7" fill="none" stroke="#62D9E8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-    <g><rect x="90" y="608" width="540" height="108" rx="20" fill="#62D9E8"/><text x="360" y="650" fill="#17161D" font-size="18" font-weight="700">05 · SPEAK</text><text x="360" y="682" fill="#17161D" font-size="23" font-weight="700">Windows TTS</text></g>
+    <g><rect x="90" y="608" width="540" height="108" rx="20" fill="#62D9E8"/><text x="360" y="650" fill="#17161D" font-size="18" font-weight="700">05 · ROADMAP</text><text x="360" y="682" fill="#17161D" font-size="23" font-weight="700">More wearable tools</text></g>
   </g>
 </svg>

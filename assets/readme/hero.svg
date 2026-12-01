@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
   <title id="title">The OptiMistic Glasses</title>
-  <desc id="desc">An illustrated pair of smart glasses for Indian Sign Language recognition and connected spoken sentences.</desc>
+  <desc id="desc">Smart glasses for voice driven computer assistance, wearable hardware experiments, and accessible communication.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="100%" y2="100%"><stop stop-color="#17161D"/><stop offset="1" stop-color="#292534"/></linearGradient>
     <linearGradient id="lens" x1="0" y1="0" x2="100%" y2="100%"><stop stop-color="#342936"/><stop offset="1" stop-color="#211F28"/></linearGradient>
@@ -11,12 +11,12 @@
   <path d="M70 330h1060" stroke="#62D9E8" opacity=".13"/>
   <text x="82" y="112" fill="#62D9E8" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="4">ASSISTIVE TECHNOLOGY · SMART GLASSES</text>
   <text x="78" y="185" fill="#F7F2F8" font-family="Segoe UI,Arial,sans-serif" font-size="56" font-weight="700">The OptiMistic Glasses</text>
-  <text x="82" y="228" fill="#CEC8D4" font-family="Segoe UI,Arial,sans-serif" font-size="21">ISL signs. Connected sentences. English + Hindi, spoken aloud.</text>
+  <text x="82" y="228" fill="#CEC8D4" font-family="Segoe UI,Arial,sans-serif" font-size="21">Voice-first laptop control. Wearable hardware. Accessible communication.</text>
   <g transform="translate(82 272)">
     <rect width="205" height="42" rx="21" fill="#3A2937" stroke="#62D9E8" stroke-opacity=".55"/>
-    <text x="20" y="27" fill="#F7F2F8" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600">INDIAN SIGN LANGUAGE</text>
+    <text x="20" y="27" fill="#F7F2F8" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600">VOICE LAPTOP CONTROL</text>
     <rect x="218" width="170" height="42" rx="21" fill="#3A2937" stroke="#62D9E8" stroke-opacity=".55"/>
-    <text x="234" y="27" fill="#F7F2F8" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600">CONNECTED SPEECH</text>
+    <text x="234" y="27" fill="#F7F2F8" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600">MODULAR GLASSES</text>
   </g>
   <g transform="translate(690 118)">
     <path d="M5 100h39l20-42h152l20 42h35" fill="none" stroke="url(#glow)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>

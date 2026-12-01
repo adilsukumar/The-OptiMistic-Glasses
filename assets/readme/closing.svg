@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="240" viewBox="0 0 1200 240" role="img" aria-labelledby="title desc">
-  <title id="title">Communication should be within reach</title><desc id="desc">The OptiMistic Glasses explores accessible interaction through sign recognition, speech and wearable computing.</desc>
+  <title id="title">A more natural way to use your computer</title><desc id="desc">The OptiMistic Glasses explores voice driven computer assistance, accessible communication and wearable hardware.</desc>
   <defs><linearGradient id="edge" x1="0" x2="1"><stop stop-color="#FF78AA"/><stop offset="1" stop-color="#62D9E8"/></linearGradient></defs>
   <rect width="1200" height="240" rx="26" fill="#17161D"/><path d="M0 238h1200" stroke="url(#edge)" stroke-width="3"/>
   <circle cx="1040" cy="114" r="130" fill="#62D9E8" opacity=".07"/><circle cx="1120" cy="196" r="90" fill="#FF78AA" opacity=".09"/>
   <text x="50" y="66" fill="#62D9E8" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="3">THE OPTIMISTIC GLASSES</text>
-  <text x="50" y="123" fill="#F7F2F8" font-family="Segoe UI,Arial,sans-serif" font-size="34" font-weight="700">Communication should be within reach.</text>
-  <text x="52" y="165" fill="#CEC8D4" font-family="Segoe UI,Arial,sans-serif" font-size="18">Computer vision · speech · wearable computing</text>
+  <text x="50" y="123" fill="#F7F2F8" font-family="Segoe UI,Arial,sans-serif" font-size="34" font-weight="700">A more natural way to use your computer.</text>
+  <text x="52" y="165" fill="#CEC8D4" font-family="Segoe UI,Arial,sans-serif" font-size="18">Voice control · accessible communication · wearable tech</text>
   <g transform="translate(858 56)" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 48h22l16-31h113l16 31h23" stroke="url(#edge)"/><path d="M36 47c2-17 12-30 29-30h33v64H62c-17 0-28-13-26-34Zm156 0c-2-17-12-30-29-30h-33v64h36c17 0 28-13 26-34Zm-94-26v55" stroke="#62D9E8"/><path d="M110 142c-5-12-7-24-6-33 1-6 7-7 11-2l8 12V87c0-6 9-7 11-1l5 17 2-23c1-6 10-5 11 1l1 22 5-16c2-6 11-3 10 3l-5 26c-2 14-10 24-22 31" stroke="#FF78AA"/></g>
 </svg>

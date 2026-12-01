@@ -1,35 +1,91 @@
-<p><picture><source media="(max-width: 600px)" srcset="assets/readme/hero-mobile.svg"/><img src="assets/readme/hero.svg" width="100%" alt="The OptiMistic Glasses. Indian Sign Language, connected sentences and spoken English or Hindi."/></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/readme/hero-mobile.svg"/><img src="assets/readme/hero.svg" width="100%" alt="The OptiMistic Glasses, a voice-first smart-glasses project for hands-free computer assistance and accessible communication."/></picture></p>
 
-<p align="center"><a href="#what-i-built">Overview</a> · <a href="#run-locally">Run locally</a> · <a href="#how-it-works">How it works</a> · <a href="#example-sentence-patterns">Examples</a> · <a href="#explore-the-source">Source</a></p>
+<p align="center"><a href="#the-project">Overview</a> · <a href="#working-today">Working today</a> · <a href="#the-vision">Product vision</a> · <a href="#get-started">Get started</a> · <a href="#project-map">Project map</a></p>
 
-I built The OptiMistic Glasses as an assistive AI project for Indian Sign Language (ISL). It recognizes a broad sign vocabulary, follows the foreground signer, connects sign sequences into natural English and Hindi sentences, and speaks the result aloud.
+The OptiMistic Glasses is an open, modular smart-glasses project exploring a more natural way to interact with a computer. The goal is to bring voice assistance, hands-free computer control, useful camera and audio tools, and accessible communication together in a wearable system—with Raspberry Pi and other hardware components in the mix.
 
-<a id="what-i-built"></a>
+The project already includes a voice assistant that can understand spoken requests and control supported parts of a Windows desktop, plus a separate Indian Sign Language (ISL) recognition experience. The broader glasses experience is still evolving; planned ideas are marked below so the README stays clear about what is available now.
 
-## <img src="assets/readme/icon-glasses.svg" width="30" height="30" alt=""/> What I built
+<a id="the-project"></a>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/readme/features-mobile.svg"/><img src="assets/readme/features.svg" width="100%" alt="A 541-sign ISL dictionary, connected sentence drafting, and foreground signer tracking with spoken output."/></picture></p>
+## <img src="assets/readme/icon-glasses.svg" width="30" height="30" alt=""/> The project
 
-- **541-sign ISL dictionary:** a searchable vocabulary drawn from ISLRTC curriculum material and the AI4Bharat/Microsoft Research INCLUDE dataset.
-- **Connected sentences:** sequence recognized signs into fluent English and Hindi phrasing instead of speaking each token separately.
-- **Live sentence drafting:** show words as they accumulate, and finalize a thought after a pause or when the signer lowers their hands.
-- **Foreground signer priority:** favor the nearest signer and filter background movement from people farther away.
-- **Spoken output:** read finalized sentences aloud using Windows SAPI or System.Speech.
+<p><picture><source media="(max-width: 600px)" srcset="assets/readme/features-mobile.svg"/><img src="assets/readme/features.svg" width="100%" alt="Voice-driven laptop control, a modular smart-glasses platform, and an Indian Sign Language interpreter."/></picture></p>
 
-## <img src="assets/readme/icon-terminal.svg" width="30" height="30" alt=""/> Run locally
+<a id="working-today"></a>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/readme/environment-mobile.svg"/><img src="assets/readme/environment.svg" width="100%" alt="Run the OptiMistic ISL translator from PowerShell with python isl_app.py."/></picture></p>
+### Working today
 
-Start either interface from the project root:
+- **Voice-controlled desktop actions:** Open applications and websites, type dictated text, manage windows, switch apps, navigate common keyboard actions, adjust volume, and control YouTube playback.
+- **Conversational voice assistant:** Connect to supported online language models or run a local Ollama model; ask questions and have responses spoken aloud.
+- **Offline-capable speech:** Use Vosk or faster-whisper for speech recognition, with VAD and noise filtering; choose from supported local speech output engines.
+- **Hands-free listening:** Run continuously or enable the “Hey Optimistic” wake-word mode. Interrupt spoken responses with stop phrases.
+- **Glasses and Bluetooth audio routing:** Detect and route audio to available Bluetooth headsets and glasses audio sinks.
+- **Raspberry Pi and Windows modes:** Run the assistant locally on a Pi, or use an authenticated Pi-to-Windows companion connection for desktop actions.
+- **ISL recognition experience:** Recognize a 541-sign vocabulary, track the nearest signer, draft connected English and Hindi sentences, and speak finalized sentences aloud.
+
+### Product vision and roadmap
+
+These are directions for the wearable experience; they are not all implemented in the current codebase.
+
+- **Hands-free computer companion:** Give the assistant a natural voice interface for everyday laptop tasks, app and media control, and contextual help.
+- **Gesture-to-computer controls:** Explore hand gestures for common laptop actions. Gesture-based desktop control is not currently wired up; the existing hand-tracking work belongs to the ISL interpreter.
+- **First-person camera tools:** Capture photos and video from the wearer’s point of view, with convenient ways to review or share them.
+- **Calls, messages, and media:** Bring calling, messaging, notifications, music, and playback controls into a hands-free interface.
+- **Sharing and streaming:** Explore live video sharing and livestreaming from a first-person camera.
+- **Visual assistance:** Ask questions about what the camera sees, identify useful details, and get spoken answers.
+- **Live language support:** Explore conversation translation, captions, and translation of visible text.
+- **Everyday assistance:** Add navigation, reminders, and other glance-free, voice-led tools.
+- **Affordable, modular hardware:** Keep the design open to practical, replaceable components and an accessible build. A complete bill of materials and verified total build cost have not been published yet.
+
+The broader goal is a capable, customizable wearable computer assistant at a lower build cost. Actual cost and feature coverage will depend on the hardware configuration and the software completed by the project.
+
+<a id="the-vision"></a>
+
+## <img src="assets/readme/icon-hand.svg" width="30" height="30" alt=""/> How the pieces fit
+
+<p><picture><source media="(max-width: 600px)" srcset="assets/readme/workflow-mobile.svg"/><img src="assets/readme/workflow.svg" width="100%" alt="Voice input can drive the current assistant and supported desktop actions; an independent camera path powers ISL recognition; wearable capture and gestures are roadmap ideas."/></picture></p>
+
+The voice assistant listens on the selected microphone, interprets a request, and sends supported actions to the local computer or to an authenticated Windows companion. The ISL application follows its own camera-to-recognition-to-speech path. Future wearable tools—such as first-person capture and gesture shortcuts—can build on the glasses hardware as those features are developed.
+
+## Hardware direction
+
+The repository includes deployment work for **Raspberry Pi 4 and Raspberry Pi 5** in the ISL package, with support for a USB or CSI camera. The voice assistant also documents local Raspberry Pi operation, Bluetooth audio, and a Windows companion mode. Microphone, camera, compute, power, and audio choices can vary by build; this repository does not yet define one complete glasses hardware bill of materials.
+
+<a id="get-started"></a>
+
+## <img src="assets/readme/icon-terminal.svg" width="30" height="30" alt=""/> Get started
+
+### Voice assistant
+
+See the [voice assistant setup guide](features/voice-command/optimistic_voice/README.md) for Windows and Raspberry Pi setup, supported speech and language-model providers, and the authenticated Pi-to-Windows configuration.
+
+From the `features/voice-command/optimistic_voice` directory, the documented Windows setup is:
+
+```powershell
+.\scripts\setup_windows.ps1
+..\.venv\Scripts\python.exe main.py
+```
+
+For text-only testing:
+
+```powershell
+..\.venv\Scripts\python.exe main.py --text-only
+```
+
+### ISL interpreter
+
+Run either interface from the project root:
 
 | Interface | Launch command | What opens |
 |---|---|---|
-| **Interactive web dashboard** | `python server.py` | Open [http://localhost:8000](http://localhost:8000) for the live video stream, sentence draft, transcript and searchable sign dictionary. |
-| **Desktop camera HUD** | `python isl_app.py` or `.un_isl.ps1` | Open the native OpenCV camera HUD with live sign tokens, sentence drafting and spoken output. |
+| **Interactive web dashboard** | `python server.py` | Open [http://localhost:8000](http://localhost:8000) for the video stream, sentence draft, transcript, and searchable sign dictionary. |
+| **Desktop camera HUD** | `python isl_app.py` or `.un_isl.ps1` | Native camera HUD with sign tokens, sentence drafting, and spoken output. |
 
 You can also launch the desktop app with `run_isl.bat`.
 
-### Desktop controls
+<details>
+<summary><strong>ISL desktop controls</strong></summary>
 
 | Key | Action |
 |:---:|---|
@@ -37,23 +93,14 @@ You can also launch the desktop app with `run_isl.bat`.
 | `s` | Replay or speak the conversation transcript |
 | `c` | Clear the tracking buffer and transcript |
 | `m` | Toggle camera mirror mode |
-| `g` | Print the complete gesture guide in the terminal |
+| `g` | Print the gesture guide in the terminal |
 | `q` | Exit the application |
 
-<a id="how-it-works"></a>
+</details>
 
-## <img src="assets/readme/icon-hand.svg" width="30" height="30" alt=""/> How it works
+## ISL sentence examples
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/readme/workflow-mobile.svg"/><img src="assets/readme/workflow.svg" width="100%" alt="Webcam input flows through foreground hand tracking, ISL recognition and sentence synthesis to spoken English or Hindi."/></picture></p>
-
-The camera stream is analyzed by the foreground hand tracker and the multi-tier ISL recognition engine. Recognized signs enter the sentence builder; a natural pause or lowered hands marks the end of a thought. The grammar synthesizer connects the signs into a sentence, then Windows text-to-speech reads it aloud.
-
-<a id="example-sentence-patterns"></a>
-
-<details>
-<summary><strong>Example sentence patterns</strong></summary>
-
-The sentence builder uses sign sequences and conversation context to create a natural phrase. These examples describe intended outputs; wording can depend on the recognized signs and synthesis rules.
+The sentence builder uses sign sequences and conversation context to create a natural phrase. Wording can depend on recognized signs and synthesis rules.
 
 | Sign sequence | Connected English | Hindi |
 |---|---|---|
@@ -62,43 +109,31 @@ The sentence builder uses sign sequences and conversation context to create a na
 | `[HELP, ME, PLEASE]` | “Please help me.” | कृपया मेरी मदद कीजिए। |
 | `[DOCTOR, CALL, FAST]` | “Please call a doctor immediately!” | कृपया तुरंत डॉक्टर को बुलाएं! |
 | `[WHAT, TIME, NOW]` | “What is the time right now?” | अभी क्या समय हुआ है? |
-| `[WHERE, WASHROOM]` | “Where is the washroom?” | शौचालय कहाँ है? |
-| `[THANK_YOU, VERY_MUCH]` | “Thank you very much.” | बहुत-बहुत धन्यवाद। |
-| `[TODAY, I, GO, HOME]` | “Today I am going home.” | आज मैं घर जा रहा हूँ। |
 
-</details>
-
-<a id="explore-the-source"></a>
-
-## <img src="assets/readme/icon-code.svg" width="30" height="30" alt=""/> Explore the source
+## <img src="assets/readme/icon-code.svg" width="30" height="30" alt=""/> <a id="project-map"></a> Project map
 
 | Area | Source |
 |---|---|
-| Master ISL vocabulary | [data/isl_master_vocabulary.json](data/isl_master_vocabulary.json) · [isl_vocabulary_db.py](isl_vocabulary_db.py) |
-| Foreground hand tracking and recognition | [isl_recognition_engine.py](isl_recognition_engine.py) · [features/sign-language-interpreter/optimistic_isl/inference/hand_detector.py](features/sign-language-interpreter/optimistic_isl/inference/hand_detector.py) |
+| Voice assistant guide | [features/voice-command/optimistic_voice/README.md](features/voice-command/optimistic_voice/README.md) |
+| Voice commands and assistant | [features/voice-command/optimistic_voice/assistant/](features/voice-command/optimistic_voice/assistant/) · [main.py](features/voice-command/optimistic_voice/main.py) |
+| Desktop actions and Pi/Windows bridge | [automation/](features/voice-command/optimistic_voice/automation/) · [integration/](features/voice-command/optimistic_voice/integration/) |
+| ISL vocabulary and recognition | [data/isl_master_vocabulary.json](data/isl_master_vocabulary.json) · [isl_recognition_engine.py](isl_recognition_engine.py) |
 | Connected sentence synthesis | [isl_sentence_synthesizer.py](isl_sentence_synthesizer.py) |
-| Windows speech output | [isl_speech.py](isl_speech.py) |
-| Desktop camera application | [isl_app.py](isl_app.py) |
-| Web dashboard and local server | [web/](web/) · [server.py](server.py) |
-| Raspberry Pi model and deployment files | [features/sign-language-interpreter/optimistic_isl/deployment/](features/sign-language-interpreter/optimistic_isl/deployment/) |
-| README illustrations | [assets/readme/](assets/readme/) |
-
-### Repository map
+| ISL speech and camera app | [isl_speech.py](isl_speech.py) · [isl_app.py](isl_app.py) |
+| Web dashboard | [web/](web/) · [server.py](server.py) |
+| Raspberry Pi ISL model and deployment | [features/sign-language-interpreter/optimistic_isl/deployment/](features/sign-language-interpreter/optimistic_isl/deployment/) |
+| Responsive README illustrations | [assets/readme/](assets/readme/) |
 
 ```text
-data/                                  ISL vocabulary data
-features/sign-language-interpreter/    Model, inference and Raspberry Pi deployment
-features/voice-command/               Voice assistant feature package
-assets/readme/                         Responsive charcoal, pink and cyan README artwork
-isl_vocabulary_db.py                   Vocabulary lookup
-isl_recognition_engine.py              Foreground tracking and sign recognition
-isl_sentence_synthesizer.py            Connected sentence builder
-isl_speech.py                          Windows speech output
-isl_app.py                             Desktop camera HUD
-server.py                              Local web dashboard server
-web/                                   Browser dashboard
+features/voice-command/               Voice assistant, audio, desktop actions and integrations
+features/sign-language-interpreter/   ISL models, inference and Raspberry Pi deployment
+automation/                            Desktop-control implementation
+integration/                           Companion and service integrations
+assets/readme/                         Responsive charcoal, pink and cyan illustrations
+isl_app.py                             ISL desktop camera HUD
+server.py                              ISL web dashboard server
 ```
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/readme/closing-mobile.svg"/><img src="assets/readme/closing.svg" width="100%" alt="Communication should be within reach. Computer vision, speech and wearable computing."/></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/readme/closing-mobile.svg"/><img src="assets/readme/closing.svg" width="100%" alt="A wearable assistant exploring voice, computer control, hardware, and accessible communication."/></picture></p>
 
 <p align="center"><a href="https://github.com/adilsukumar/The_OptiMistic_Glasses/issues">Discuss an improvement</a> · <a href="https://www.adilsukumar.xyz/">Meet the builder</a></p>
