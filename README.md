@@ -1,4 +1,4 @@
-<p><picture><source media="(max-width: 600px)" srcset="assets/readme/hero-mobile.svg"/><img src="assets/readme/hero.svg" width="100%" alt="The OptiMistic Glasses: voice assistance and accessible communication. Concept artwork, not a product photo."/></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/readme/hero-mobile.svg"/><img src="assets/readme/hero.svg" width="100%" alt="The OptiMistic Glasses: animated lenses scan while the voice waveform pulses."/></picture></p>
 
 <p align="center"><a href="#what-i-built">Overview</a> · <a href="#from-voice-and-sign-to-response">Workflow</a> · <a href="#current-and-roadmap">Capabilities</a> · <a href="#run-locally">Setup</a> · <a href="#privacy-and-scope">Privacy</a> · <a href="#explore-the-source">Source</a></p>
 
@@ -136,6 +136,6 @@ server.py                              ISL web dashboard server
 
 </details>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/readme/closing-mobile.svg"/><img src="assets/readme/closing.svg" width="100%" alt="The OptiMistic Glasses: Speak naturally. Connect clearly. Voice assistance and accessible communication."/></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/readme/closing-mobile.svg"/><img src="assets/readme/closing.svg" width="100%" alt="The OptiMistic Glasses: connected sign markers flow into a speech bubble and animated audio waveform."/></picture></p>
 
 <p align="center"><a href="https://github.com/adilsukumar/The_OptiMistic_Glasses/issues">Discuss an improvement</a> · <a href="data/isl_master_vocabulary.json">Explore the ISL vocabulary</a> · <a href="https://www.adilsukumar.xyz/">Meet the builder</a></p>
