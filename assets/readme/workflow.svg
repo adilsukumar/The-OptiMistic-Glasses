@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="220" viewBox="0 0 1200 220" role="img" aria-labelledby="title desc">
+  <title id="title">From signing to connected speech</title><desc id="desc">Webcam frames pass through nearest-signer tracking and the ISL lexicon, then sentence synthesis and spoken English or Hindi.</desc>
+  <rect width="1200" height="220" rx="24" fill="#17161D"/>
+  <g font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">
+    <g><rect x="20" y="55" width="205" height="108" rx="18" fill="#26232E" stroke="#62D9E8" stroke-width="2"/><text x="122" y="98" fill="#62D9E8" font-size="16" font-weight="700">01 · CAMERA</text><text x="122" y="128" fill="#F7F2F8" font-size="18">Live frames</text></g>
+    <path d="M232 109h15m-7-7 7 7-7 7" fill="none" stroke="#FF78AA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <g><rect x="255" y="55" width="205" height="108" rx="18" fill="#26232E" stroke="#FF78AA" stroke-width="2"/><text x="357" y="98" fill="#62D9E8" font-size="16" font-weight="700">02 · TRACK</text><text x="357" y="128" fill="#F7F2F8" font-size="18">Nearest signer</text></g>
+    <path d="M467 109h15m-7-7 7 7-7 7" fill="none" stroke="#62D9E8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <g><rect x="490" y="55" width="205" height="108" rx="18" fill="#26232E" stroke="#62D9E8" stroke-width="2"/><text x="592" y="98" fill="#62D9E8" font-size="16" font-weight="700">03 · RECOGNIZE</text><text x="592" y="128" fill="#F7F2F8" font-size="18">541-sign lexicon</text></g>
+    <path d="M702 109h15m-7-7 7 7-7 7" fill="none" stroke="#FF78AA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <g><rect x="725" y="55" width="205" height="108" rx="18" fill="#26232E" stroke="#FF78AA" stroke-width="2"/><text x="827" y="98" fill="#62D9E8" font-size="16" font-weight="700">04 · SYNTHESIZE</text><text x="827" y="128" fill="#F7F2F8" font-size="18">English + Hindi</text></g>
+    <path d="M937 109h15m-7-7 7 7-7 7" fill="none" stroke="#62D9E8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <g><rect x="960" y="55" width="220" height="108" rx="18" fill="#62D9E8"/><text x="1070" y="98" fill="#17161D" font-size="16" font-weight="700">05 · SPEAK</text><text x="1070" y="128" fill="#17161D" font-size="18" font-weight="700">Windows TTS</text></g>
+  </g>
+</svg>

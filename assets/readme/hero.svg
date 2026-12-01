@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">The OptiMistic Glasses</title>
+  <desc id="desc">An illustrated pair of smart glasses for Indian Sign Language recognition and connected spoken sentences.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="100%" y2="100%"><stop stop-color="#17161D"/><stop offset="1" stop-color="#292534"/></linearGradient>
+    <linearGradient id="lens" x1="0" y1="0" x2="100%" y2="100%"><stop stop-color="#342936"/><stop offset="1" stop-color="#211F28"/></linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="100%" y2="0"><stop stop-color="#FF78AA"/><stop offset="1" stop-color="#62D9E8"/></linearGradient>
+  </defs>
+  <rect width="1200" height="420" rx="28" fill="url(#bg)"/>
+  <circle cx="1070" cy="66" r="150" fill="#FF78AA" opacity=".12"/><circle cx="135" cy="410" r="210" fill="#62D9E8" opacity=".07"/>
+  <path d="M70 330h1060" stroke="#62D9E8" opacity=".13"/>
+  <text x="82" y="112" fill="#62D9E8" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="4">ASSISTIVE TECHNOLOGY · SMART GLASSES</text>
+  <text x="78" y="185" fill="#F7F2F8" font-family="Segoe UI,Arial,sans-serif" font-size="56" font-weight="700">The OptiMistic Glasses</text>
+  <text x="82" y="228" fill="#CEC8D4" font-family="Segoe UI,Arial,sans-serif" font-size="21">ISL signs. Connected sentences. English + Hindi, spoken aloud.</text>
+  <g transform="translate(82 272)">
+    <rect width="205" height="42" rx="21" fill="#3A2937" stroke="#62D9E8" stroke-opacity=".55"/>
+    <text x="20" y="27" fill="#F7F2F8" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600">INDIAN SIGN LANGUAGE</text>
+    <rect x="218" width="170" height="42" rx="21" fill="#3A2937" stroke="#62D9E8" stroke-opacity=".55"/>
+    <text x="234" y="27" fill="#F7F2F8" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600">CONNECTED SPEECH</text>
+  </g>
+  <g transform="translate(690 118)">
+    <path d="M5 100h39l20-42h152l20 42h35" fill="none" stroke="url(#glow)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M45 97c3-23 16-39 38-39h43v82H76c-22 0-34-16-31-43Zm191 0c-3-23-16-39-38-39h-43v82h50c22 0 34-16 31-43Z" fill="url(#lens)" stroke="#62D9E8" stroke-width="4"/>
+    <path d="M139 68v63" stroke="#62D9E8" stroke-width="5"/><circle cx="101" cy="98" r="7" fill="#F7F2F8"/><circle cx="181" cy="98" r="7" fill="#F7F2F8"/><circle cx="101" cy="98" r="10" fill="none" stroke="#FF78AA" stroke-width="2"><animate attributeName="r" values="10;25;10" dur="2.8s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0;.7" dur="2.8s" repeatCount="indefinite"/></circle><circle cx="181" cy="98" r="8" fill="none" stroke="#62D9E8" stroke-width="2"><animate attributeName="r" values="8;19;8" dur="2.8s" begin=".7s" repeatCount="indefinite"/><animate attributeName="opacity" values=".65;0;.65" dur="2.8s" begin=".7s" repeatCount="indefinite"/></circle>
+    <path d="M95 186c-8-18-13-38-12-54 1-8 11-10 16-3l14 20-1-45c0-9 13-11 16-2l8 28 4-36c1-9 15-8 16 1l2 35 8-26c3-9 17-5 15 4l-7 42c-3 21-14 39-31 50" fill="#e5ae8c" stroke="#f4c7a6" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M290 55h52m-52 14h34m-34 14h44" stroke="#62D9E8" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+    <path d="M10 207h40m-20-20v40" stroke="#62D9E8" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+  </g>
+</svg>
