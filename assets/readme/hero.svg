@@ -1,29 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
   <title id="title">The OptiMistic Glasses</title>
-  <desc id="desc">Smart glasses for voice driven computer assistance, wearable hardware experiments, and accessible communication.</desc>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="100%" y2="100%"><stop stop-color="#17161D"/><stop offset="1" stop-color="#292534"/></linearGradient>
-    <linearGradient id="lens" x1="0" y1="0" x2="100%" y2="100%"><stop stop-color="#342936"/><stop offset="1" stop-color="#211F28"/></linearGradient>
-    <linearGradient id="glow" x1="0" y1="0" x2="100%" y2="0"><stop stop-color="#FF78AA"/><stop offset="1" stop-color="#62D9E8"/></linearGradient>
-  </defs>
-  <rect width="1200" height="420" rx="28" fill="url(#bg)"/>
-  <circle cx="1070" cy="66" r="150" fill="#FF78AA" opacity=".12"/><circle cx="135" cy="410" r="210" fill="#62D9E8" opacity=".07"/>
-  <path d="M70 330h1060" stroke="#62D9E8" opacity=".13"/>
-  <text x="82" y="112" fill="#62D9E8" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="4">ASSISTIVE TECHNOLOGY · SMART GLASSES</text>
-  <text x="78" y="185" fill="#F7F2F8" font-family="Segoe UI,Arial,sans-serif" font-size="56" font-weight="700">The OptiMistic Glasses</text>
-  <text x="82" y="228" fill="#CEC8D4" font-family="Segoe UI,Arial,sans-serif" font-size="21">Voice-first laptop control. Wearable hardware. Accessible communication.</text>
-  <g transform="translate(82 272)">
-    <rect width="205" height="42" rx="21" fill="#3A2937" stroke="#62D9E8" stroke-opacity=".55"/>
-    <text x="20" y="27" fill="#F7F2F8" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600">VOICE LAPTOP CONTROL</text>
-    <rect x="218" width="170" height="42" rx="21" fill="#3A2937" stroke="#62D9E8" stroke-opacity=".55"/>
-    <text x="234" y="27" fill="#F7F2F8" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600">MODULAR GLASSES</text>
-  </g>
-  <g transform="translate(690 118)">
-    <path d="M5 100h39l20-42h152l20 42h35" fill="none" stroke="url(#glow)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M45 97c3-23 16-39 38-39h43v82H76c-22 0-34-16-31-43Zm191 0c-3-23-16-39-38-39h-43v82h50c22 0 34-16 31-43Z" fill="url(#lens)" stroke="#62D9E8" stroke-width="4"/>
-    <path d="M139 68v63" stroke="#62D9E8" stroke-width="5"/><circle cx="101" cy="98" r="7" fill="#F7F2F8"/><circle cx="181" cy="98" r="7" fill="#F7F2F8"/><circle cx="101" cy="98" r="10" fill="none" stroke="#FF78AA" stroke-width="2"><animate attributeName="r" values="10;25;10" dur="2.8s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0;.7" dur="2.8s" repeatCount="indefinite"/></circle><circle cx="181" cy="98" r="8" fill="none" stroke="#62D9E8" stroke-width="2"><animate attributeName="r" values="8;19;8" dur="2.8s" begin=".7s" repeatCount="indefinite"/><animate attributeName="opacity" values=".65;0;.65" dur="2.8s" begin=".7s" repeatCount="indefinite"/></circle>
-    <path d="M95 186c-8-18-13-38-12-54 1-8 11-10 16-3l14 20-1-45c0-9 13-11 16-2l8 28 4-36c1-9 15-8 16 1l2 35 8-26c3-9 17-5 15 4l-7 42c-3 21-14 39-31 50" fill="#e5ae8c" stroke="#f4c7a6" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M290 55h52m-52 14h34m-34 14h44" stroke="#62D9E8" stroke-width="4" stroke-linecap="round" opacity=".85"/>
-    <path d="M10 207h40m-20-20v40" stroke="#62D9E8" stroke-width="3" stroke-linecap="round" opacity=".6"/>
-  </g>
+  <desc id="desc">A dark charcoal banner with cyan and pink line art suggesting glasses, hands and connected speech.</desc>
+  <defs><linearGradient id="glow" x1="0" x2="1"><stop stop-color="#FF4081"/><stop offset="1" stop-color="#BCFCF6"/></linearGradient><radialGradient id="halo"><stop stop-color="#171E29"/><stop offset="1" stop-color="#0E1116"/></radialGradient></defs>
+  <rect width="1200" height="360" rx="28" fill="url(#halo)"/>
+  <circle cx="1000" cy="180" r="185" fill="#171E29"/>
+  <path d="M754 136h102c18 0 31 13 31 31v42c0 18-13 31-31 31h-67c-26 0-43-19-43-44v-24c0-21 12-36 31-36Zm174 0h102c19 0 31 15 31 36v24c0 25-17 44-43 44h-67c-18 0-31-13-31-31v-42c0-18 13-31 31-31Zm-41 35h12" fill="none" stroke="url(#glow)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M838 286c18-17 29-35 35-54m100 54c-18-17-29-35-35-54M837 281l-24 17m160-12 21 12" fill="none" stroke="#BCFCF6" stroke-width="5" stroke-linecap="round"/>
+  <path d="M916 75h82m-41-41v82m79 14 18-17m-296 6-18-17" stroke="#FF4081" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+  <text x="70" y="112" fill="#FF4081" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="4">VOICE ASSISTANCE · OPEN HARDWARE · ACCESSIBILITY</text>
+  <text x="66" y="190" fill="#F8F8F3" font-family="Segoe UI,Arial,sans-serif" font-size="52" font-weight="750">The OptiMistic Glasses</text>
+  <text x="70" y="239" fill="#89929F" font-family="Segoe UI,Arial,sans-serif" font-size="23">Hands-free assistance. More accessible communication.</text>
+  <rect x="70" y="276" width="126" height="4" rx="2" fill="#FF4081"/><rect x="200" y="276" width="80" height="4" rx="2" fill="#BCFCF6"/>
 </svg>

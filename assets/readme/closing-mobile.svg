@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" role="img" aria-labelledby="title desc">
   <title id="title">A more natural way to use your computer</title><desc id="desc">The OptiMistic Glasses explores voice driven computer assistance, accessible communication and wearable hardware.</desc>
-  <rect width="720" height="360" rx="30" fill="#17161D"/><circle cx="630" cy="72" r="145" fill="#62D9E8" opacity=".07"/><circle cx="700" cy="335" r="95" fill="#FF78AA" opacity=".09"/>
-  <text x="38" y="58" fill="#62D9E8" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="2">THE OPTIMISTIC GLASSES</text>
-  <text x="38" y="111" fill="#F7F2F8" font-family="Segoe UI,Arial,sans-serif" font-size="27" font-weight="700">A more natural way to</text><text x="38" y="147" fill="#F7F2F8" font-family="Segoe UI,Arial,sans-serif" font-size="27" font-weight="700">use your computer.</text>
-  <text x="40" y="184" fill="#CEC8D4" font-family="Segoe UI,Arial,sans-serif" font-size="16">Voice control · accessibility · wearable tech</text>
-  <g transform="translate(220 204) scale(.85)" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 48h22l16-31h113l16 31h23" stroke="#62D9E8"/><path d="M36 47c2-17 12-30 29-30h33v64H62c-17 0-28-13-26-34Zm156 0c-2-17-12-30-29-30h-33v64h36c17 0 28-13 26-34Zm-94-26v55" stroke="#FF78AA"/><path d="M110 142c-5-12-7-24-6-33 1-6 7-7 11-2l8 12V87c0-6 9-7 11-1l5 17 2-23c1-6 10-5 11 1l1 22 5-16c2-6 11-3 10 3l-5 26c-2 14-10 24-22 31" stroke="#62D9E8"/></g>
-  <path d="M0 357h720" stroke="#FF78AA" stroke-width="3"/>
+  <rect width="720" height="360" rx="30" fill="#0E1116"/><circle cx="630" cy="72" r="145" fill="#BCFCF6" opacity=".07"/><circle cx="700" cy="335" r="95" fill="#FF4081" opacity=".09"/>
+  <text x="38" y="58" fill="#BCFCF6" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="2">THE OPTIMISTIC GLASSES</text>
+  <text x="38" y="111" fill="#F8F8F3" font-family="Segoe UI,Arial,sans-serif" font-size="27" font-weight="700">A more natural way to</text><text x="38" y="147" fill="#F8F8F3" font-family="Segoe UI,Arial,sans-serif" font-size="27" font-weight="700">use your computer.</text>
+  <text x="40" y="184" fill="#89929F" font-family="Segoe UI,Arial,sans-serif" font-size="16">Voice control · accessibility · wearable tech</text>
+  <g transform="translate(220 204) scale(.85)" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 48h22l16-31h113l16 31h23" stroke="#BCFCF6"/><path d="M36 47c2-17 12-30 29-30h33v64H62c-17 0-28-13-26-34Zm156 0c-2-17-12-30-29-30h-33v64h36c17 0 28-13 26-34Zm-94-26v55" stroke="#FF4081"/><path d="M110 142c-5-12-7-24-6-33 1-6 7-7 11-2l8 12V87c0-6 9-7 11-1l5 17 2-23c1-6 10-5 11 1l1 22 5-16c2-6 11-3 10 3l-5 26c-2 14-10 24-22 31" stroke="#BCFCF6"/></g>
+  <path d="M0 357h720" stroke="#FF4081" stroke-width="3"/>
 </svg>
