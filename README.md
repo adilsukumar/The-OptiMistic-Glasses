@@ -136,4 +136,4 @@ server.py                              ISL web dashboard server
 
 </details>
 
-<p align="center"><a href="https://github.com/adilsukumar/The_OptiMistic_Glasses/issues">Discuss an improvement</a> · <a href="https://www.adilsukumar.xyz/">Meet the builder</a></p>
+<p align="center"><a href="https://github.com/adilsukumar/The_OptiMistic_Glasses/issues">Discuss an improvement</a> · <a href="data/isl_master_vocabulary.json">Explore the ISL vocabulary</a> · <a href="https://www.adilsukumar.xyz/">Meet the builder</a></p>
