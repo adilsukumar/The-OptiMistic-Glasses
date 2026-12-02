@@ -72,7 +72,7 @@ def test_llm_client_missing_key_guidance(monkeypatch: pytest.MonkeyPatch) -> Non
     client_groq = LLMClient(config=cfg, provider="groq")
     res_groq = client_groq.ask("What is machine learning?")
     assert res_groq.success is True
-    assert "GROQ_API_KEY" in res_groq.message
+    assert "Groq key" in res_groq.message
 
 
 def test_grok_auto_detection_from_key() -> None:

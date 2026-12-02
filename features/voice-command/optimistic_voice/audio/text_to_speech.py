@@ -6,8 +6,6 @@ import queue
 import shutil
 import subprocess
 import threading
-import wave
-import io
 from pathlib import Path
 from typing import Any, Callable
 
@@ -39,6 +37,7 @@ class TextToSpeechEngine:
         self._speaking_event = threading.Event()
         self._cancel_speech = threading.Event()
         self._current_sapi_voice: Any = None
+        self._piper_voice: Any = None
 
         self._detect_engine()
         self._probe_initial_output()
@@ -159,6 +158,7 @@ class TextToSpeechEngine:
             except queue.Empty:
                 continue
 
+            self._cancel_speech.clear()
             self._speaking_event.set()
             try:
                 self.spoken_history.append(text)
@@ -166,7 +166,12 @@ class TextToSpeechEngine:
                     self.on_speak_callback(text)
 
                 if self.active_engine == "piper":
-                    self._speak_piper(text)
+                    try:
+                        self._speak_piper(text)
+                    except Exception as exc:
+                        print(f"[TTS] Piper unavailable for this utterance: {exc}", flush=True)
+                        if not self._cancel_speech.is_set():
+                            sapi_voice, pyttsx3_engine = self._speak_windows(text, sapi_voice, pyttsx3_engine)
                 elif self.active_engine == "pyttsx3":
                     sapi_voice, pyttsx3_engine = self._speak_windows(text, sapi_voice, pyttsx3_engine)
                 elif self.active_engine == "espeak":
@@ -297,35 +302,52 @@ class TextToSpeechEngine:
             subprocess.run([binary, "-s", str(self.rate), text], check=False)
 
     def _speak_piper(self, text: str) -> None:
-        piper_bin = shutil.which("piper")
-        if piper_bin and self.piper_model_path:
-            proc = subprocess.run(
-                [piper_bin, "--model", str(self.piper_model_path), "--output_raw"],
-                input=text.encode("utf-8"),
-                stdout=subprocess.PIPE,
-                stderr=subprocess.DEVNULL,
-                check=False,
-            )
-            if proc.stdout:
-                self._play_raw_pcm(proc.stdout, sample_rate=22050)
-                return
-
-        # Python piper-tts fallback
+        from piper import SynthesisConfig
         from piper.voice import PiperVoice
-        import numpy as np
+        import sounddevice as sd
 
-        voice = PiperVoice.load(str(self.piper_model_path))
-        buf = io.BytesIO()
-        with wave.open(buf, "wb") as wav_file:
-            voice.synthesize(text, wav_file)
-        buf.seek(0)
-        with wave.open(buf, "rb") as wav_read:
-            sr = wav_read.getframerate()
-            raw = wav_read.readframes(wav_read.getnframes())
-            audio = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
-            import sounddevice as sd
+        if self._piper_voice is None:
+            self._piper_voice = PiperVoice.load(str(self.piper_model_path))
+        sample_rate = self._piper_voice.config.sample_rate
+        device = self._piper_output_device(sd, sample_rate)
+        self.active_output_name = sd.query_devices(device, "output")["name"]
+        synthesis = SynthesisConfig(
+            length_scale=max(0.65, min(1.65, 175 / self.rate)),
+            volume=self.volume,
+        )
+        with sd.RawOutputStream(device=device, samplerate=sample_rate, channels=1,
+                                dtype="int16", latency="low") as output:
+            for chunk in self._piper_voice.synthesize(text, syn_config=synthesis):
+                pcm = chunk.audio_int16_bytes
+                block = 2 * max(1, sample_rate // 25)
+                for start in range(0, len(pcm), block):
+                    if self._cancel_speech.is_set() or self._stop_event.is_set():
+                        output.abort()
+                        return
+                    output.write(pcm[start:start + block])
 
-            sd.play(audio * self.volume, samplerate=sr, blocking=True)
+    def _piper_output_device(self, sd: Any, sample_rate: int) -> int | None:
+        target = str(self.output_device or "auto").strip().lower()
+        if target == "default":
+            return None
+        wireless = ("headphone", "headset", "bluetooth", "buds", "airpods")
+        speakers = ("speaker", "realtek", "senary")
+        terms = {
+            "auto": wireless, "bluetooth": wireless, "bt": wireless,
+            "headphones": wireless, "headset": wireless, "earbuds": wireless,
+            "laptop": speakers, "internal": speakers, "speakers": speakers,
+        }.get(target, (target,))
+        for index, candidate in enumerate(sd.query_devices()):
+            if not candidate["max_output_channels"]:
+                continue
+            if not (target == str(index) or any(word in candidate["name"].lower() for word in terms)):
+                continue
+            try:
+                sd.check_output_settings(device=index, channels=1, dtype="int16", samplerate=sample_rate)
+            except (ValueError, sd.PortAudioError):
+                continue
+            return index
+        return None
 
     def _play_raw_pcm(self, raw_bytes: bytes, sample_rate: int = 22050) -> None:
         import numpy as np

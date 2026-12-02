@@ -302,7 +302,8 @@ class OptimisticAssistant:
         self.conversation.update_context(cmd, result.success)
 
         if result.success:
-            self._speak_and_pause_mic(pre_msg, block=True)
+            spoken = self.responses.success_message(cmd, pre_msg)
+            self._speak_and_pause_mic(spoken, block=True)
             print("[OptiMistic] Done.", flush=True)
             self.display.show("Done.", pre_msg)
         else:

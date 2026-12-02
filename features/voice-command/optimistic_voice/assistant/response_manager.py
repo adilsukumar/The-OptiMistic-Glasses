@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import random
+
 from optimistic_voice.assistant.intent_classifier import IntentType, ParsedCommand
 
 ORDINAL_WORDS = {
@@ -11,6 +13,17 @@ ORDINAL_WORDS = {
     4: "fourth",
     5: "fifth",
 }
+
+
+def _say(*options: str) -> str:
+    """Pick one of several natural phrasings so replies don't sound canned."""
+    return random.choice(options)
+
+
+def _nice_name(name: str) -> str:
+    special = {"youtube": "YouTube", "chatgpt": "ChatGPT", "gmail": "Gmail", "github": "GitHub",
+               "linkedin": "LinkedIn", "whatsapp": "WhatsApp", "netflix": "Netflix"}
+    return special.get(name.lower().strip(), name.strip().title())
 
 
 class ResponseManager:
@@ -88,14 +101,54 @@ class ResponseManager:
             return mapping.get(action, "Executing desktop action.")
         return "Processing command."
 
+    @staticmethod
+    def success_message(cmd: ParsedCommand, fallback: str) -> str:
+        """What to say once a command has worked: short, warm, a little varied."""
+        intent, p = cmd.intent, cmd.params
+        if intent in (IntentType.OPEN_APPLICATION, IntentType.OPEN_WEBSITE):
+            name = p.get("display_name") or p.get("name") or p.get("app")
+            if name:
+                n = _nice_name(name)
+                return _say(f"Sure, {n} is open.", f"There you go, {n}'s up.",
+                            f"Done. I've opened {n}.", f"Okay, {n} is ready for you.")
+        if intent == IntentType.TYPE_TEXT:
+            return _say("Done, I've typed that.", "Typed it for you.", "All typed.")
+        if intent == IntentType.YOUTUBE_SEARCH:
+            q = p.get("query", "")
+            return _say(f"Here's what I found for {q}.", f"Okay, these are the results for {q}.")
+        if intent == IntentType.YOUTUBE_SELECT_VIDEO:
+            return _say("Playing that one for you.", "Here it is.", "Okay, starting that video.")
+        if intent in (IntentType.YOUTUBE_PLAY, IntentType.YOUTUBE_RESUME):
+            return _say("Playing.", "And we're back.", "Okay, it's playing.")
+        if intent == IntentType.YOUTUBE_PAUSE:
+            return _say("Paused.", "Okay, I've paused it.", "Paused it for you.")
+        if intent == IntentType.SCROLL:
+            return _say(f"Scrolled {p.get('direction', 'down')}.", "There you go.")
+        if intent == IntentType.VOLUME:
+            return {"up": "Turned it up.", "down": "Turned it down.", "mute": "Muted.",
+                    "unmute": "Sound's back on."}.get(p.get("action", ""), "Volume adjusted.")
+        if intent == IntentType.DESKTOP_ACTION:
+            return {
+                "minimize_window": "Minimized it.", "maximize_window": "Made it full size.",
+                "close_window": "Closed it.", "switch_application": "Switched over.",
+                "show_desktop": "Here's your desktop.", "press_enter": "Done.",
+                "press_escape": "Done.", "press_backspace": "Done.",
+                "copy": "Copied.", "paste": "Pasted.", "select_all": "Selected everything.",
+            }.get(p.get("action", ""), "Done.")
+        return fallback
+
     def failure_message(self, cmd: ParsedCommand, reason: str = "") -> str:
         if cmd.intent == IntentType.OPEN_WEBSITE:
-            name = cmd.params.get("name", "the website")
-            return f"I couldn't open {name}. Please try again."
+            name = _nice_name(cmd.params.get("name", "that website"))
+            return _say(f"Hmm, I couldn't open {name}. Shall we try that again?",
+                        f"Sorry, {name} didn't open. Could you ask me once more?")
         if reason:
             return reason
-        return "Sorry, I couldn't complete that action. Please try again."
+        return _say("Sorry, that didn't work. Could you try once more?",
+                    "Hmm, I couldn't do that one. Want to try again?")
 
     @staticmethod
     def unknown_command_message() -> str:
-        return "Sorry, I didn't understand. Could you repeat that?"
+        return _say("Sorry, I didn't catch that. Could you say it again?",
+                    "Hmm, I missed that. One more time?",
+                    "Sorry, could you repeat that for me?")

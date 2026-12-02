@@ -23,7 +23,8 @@ from optimistic_voice.config import OptimisticConfig
 VOICE_SYSTEM_PROMPT = (
     "You are OptiMistic, an intelligent AI voice assistant built into augmented reality smart glasses.\n"
     "Guidelines for your response:\n"
-    "1. Speak naturally, warmly, and concisely in 1 to 3 spoken sentences.\n"
+    "1. Speak like a helpful person in conversation. Use familiar words, contractions, "
+    "and natural sentence breaks. Put the answer first and keep it brief.\n"
     "2. Never use markdown, bullet points, asterisks, numbered lists, citations, or emojis, "
     "because your response is read aloud by a text-to-speech voice synthesizer.\n"
     "3. Answer the user's question directly without preamble like 'Sure, here is...' or 'As an AI...'.\n"
@@ -249,12 +250,12 @@ class LLMClient:
             return ExecutionResult(
                 success=True,
                 message=(
-                    "I am ready to answer with Groq lightning speed. Please set your GROQ_API_KEY "
-                    "in your dot env file to enable AI answers."
+                    "I'd love to answer that, but I need my Groq key first. Add it to the "
+                    "dot env file and ask me again."
                 ),
             )
 
-        model = self.config.groq_model or self.config.llm_model or "llama-3.3-70b-versatile"
+        model = self.config.groq_model or self.config.llm_model or "openai/gpt-oss-120b"
         url = "https://api.groq.com/openai/v1/chat/completions"
 
         messages = [{"role": "system", "content": self.system_prompt}]
@@ -265,15 +266,19 @@ class LLMClient:
         payload = {
             "model": model,
             "messages": messages,
-            "max_tokens": 160,
+            # Room for a complete answer. gpt-oss models also spend tokens "thinking" first,
+            # which count against this limit; 160 could cut longer answers off mid-sentence.
+            "max_tokens": 700,
             "temperature": 0.7,
         }
+        if "gpt-oss" in model:
+            payload["reasoning_effort"] = "low"  # think briefly: faster spoken answers
 
         resp = requests.post(
             url,
             json=payload,
             headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
-            timeout=6.0,
+            timeout=10.0,
         )
         if resp.status_code != 200:
             if resp.status_code in (401, 403):

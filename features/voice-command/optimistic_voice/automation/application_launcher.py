@@ -60,6 +60,17 @@ class ApplicationLauncher:
         if self.os_name == "Windows":
             mapping: dict[str, list[list[str]]] = {
                 "notepad": [["notepad.exe"]],
+                "vscode": [
+                    ["Code.exe"],
+                    [os.path.expandvars(r"%LOCALAPPDATA%\Programs\Microsoft VS Code\Code.exe")],
+                    [os.path.expandvars(r"%ProgramFiles%\Microsoft VS Code\Code.exe")],
+                ],
+                "chrome": [
+                    ["chrome.exe"],
+                    [os.path.expandvars(r"%ProgramFiles%\Google\Chrome\Application\chrome.exe")],
+                    [os.path.expandvars(r"%ProgramFiles(x86)%\Google\Chrome\Application\chrome.exe")],
+                    [os.path.expandvars(r"%LOCALAPPDATA%\Google\Chrome\Application\chrome.exe")],
+                ],
                 "calculator": [["calc.exe"]],
                 "file_manager": [["explorer.exe"]],
                 "terminal": [["wt.exe"], ["cmd.exe"]],
@@ -68,6 +79,8 @@ class ApplicationLauncher:
 
         # Raspberry Pi OS / Debian / Linux
         mapping = {
+            "vscode": [["code"]],
+            "chrome": [["google-chrome"], ["chromium"], ["chromium-browser"]],
             "notepad": [["mousepad"], ["gedit"], ["leafpad"], ["featherpad"], ["xed"]],
             "calculator": [["galculator"], ["gnome-calculator"], ["kcalc"], ["xcalc"]],
             "file_manager": [["pcmanfm"], ["thunar"], ["nautilus"], ["nemo"], ["xdg-open", os.path.expanduser("~")]],

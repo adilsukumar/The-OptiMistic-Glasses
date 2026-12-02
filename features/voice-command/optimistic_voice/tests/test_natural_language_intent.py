@@ -51,7 +51,7 @@ def test_natural_application_commands() -> None:
         ("Launch calc", "calculator"),
         ("Bring up file explorer", "file_manager"),
         ("Can you open my files", "file_manager"),
-        ("Open Chrome browser", "browser"),
+        ("Open Chrome browser", "chrome"),  # Chrome itself, not just any browser
     ]
 
     for utterance, expected_app in examples:

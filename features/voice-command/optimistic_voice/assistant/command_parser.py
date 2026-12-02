@@ -35,6 +35,11 @@ ORDINAL_MAP: dict[str, int] = {
 APP_ALIASES: dict[str, str] = {
     # Notepad (Matched only when preceded by open/launch/start verbs)
     "notepad": "notepad",
+    "vs code": "vscode",
+    "v s code": "vscode",
+    "vscode": "vscode",
+    "visual studio code": "vscode",
+    "visual studio code editor": "vscode",
     "note pad": "notepad",
     "note-pad": "notepad",
     "notes pad": "notepad",
@@ -101,8 +106,8 @@ APP_ALIASES: dict[str, str] = {
     "browser": "browser",
     "web browser": "browser",
     "internet browser": "browser",
-    "chrome": "browser",
-    "google chrome": "browser",
+    "chrome": "chrome",
+    "google chrome": "chrome",
     "edge": "browser",
     "microsoft edge": "browser",
     "firefox": "browser",
@@ -496,6 +501,16 @@ class CommandParser:
         # ---------------------------------------------------------
         # 10. Natural Website and Application Intent Matching
         # ---------------------------------------------------------
+        # An explicit Chrome app request must win over a Google website match.
+        if re.fullmatch(r"(?:(?:open(?: up)?|launch|start|run|bring up|switch to)\s+)?"
+                        r"(?:the\s+)?(?:google\s+)?chrome(?:\s+(?:browser|app))?", cleaned):
+            return ParsedCommand(
+                intent=IntentType.OPEN_APPLICATION,
+                raw_text=raw,
+                params={"app": "chrome", "display_name": "Chrome"},
+                confidence=0.96,
+            )
+
         # First, check for known websites in the natural command
         # Handles: "Open Google", "Can you open Google for me?", "Go to Google",
         # "Launch my browser and search Google", "I want to check something on Google", etc.
@@ -573,7 +588,7 @@ class CommandParser:
             for alias, app_id in sorted(APP_ALIASES.items(), key=lambda x: len(x[0]), reverse=True):
                 if alias == app_candidate or re.search(rf"\b{re.escape(alias)}\b", app_candidate, re.IGNORECASE):
                     requires_conf = app_id == "terminal"
-                    display_name = "Notepad" if app_id == "notepad" else (
+                    display_name = {"notepad": "Notepad", "vscode": "VS Code", "chrome": "Chrome"}.get(app_id) or (
                         "Calculator" if app_id == "calculator" else alias.title()
                     )
                     return ParsedCommand(
@@ -617,5 +632,5 @@ class CommandParser:
             intent=IntentType.UNKNOWN,
             raw_text=raw,
             confidence=0.0,
-            clarification_prompt=f"I heard '{raw}', but I didn't recognize that command. Could you please repeat?",
+            clarification_prompt=f"I heard {raw}, but I'm not sure what you'd like me to do. Could you say it another way?",
         )

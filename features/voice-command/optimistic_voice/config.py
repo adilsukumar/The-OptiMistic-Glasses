@@ -8,6 +8,19 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
 MODELS_DIR = BASE_DIR / "models" / "speech_models"
+SHARED_MODELS_DIR = Path(r"D:\RaspberryPi3\voice-models")
+
+_indian_model = SHARED_MODELS_DIR / "vosk-model-small-en-in-0.4"
+_neural_voice = SHARED_MODELS_DIR / "en_GB-jenny_dioco-medium.onnx"
+DEFAULT_VOSK_MODEL = (
+    _indian_model if os.name == "nt" and (_indian_model / "am" / "final.mdl").is_file()
+    else MODELS_DIR / "vosk-model-small-en-us-0.15"
+)
+DEFAULT_PIPER_MODEL = (
+    _neural_voice if os.name == "nt" and _neural_voice.is_file()
+    and _neural_voice.with_suffix(".onnx.json").is_file()
+    else MODELS_DIR / "en_US-lessac-medium.onnx"
+)
 
 
 def load_env_file() -> None:
@@ -36,8 +49,8 @@ def load_env_file() -> None:
 load_env_file()
 
 STARTUP_GREETING = "Welcome back Optimistic innovators"
-READY_PROMPT = "I am ready. How can I help you?"
-WAKE_RESPONSE = "Yes, I'm listening."
+READY_PROMPT = "I'm all set. What can I do for you?"
+WAKE_RESPONSE = "Yes? I'm listening."
 
 
 @dataclass
@@ -74,7 +87,7 @@ class OptimisticConfig:
     stt_engine: str = os.getenv("OPTIMISTIC_STT_ENGINE", "auto")  # auto | faster_whisper | vosk | mock
     stt_min_confidence: float = float(os.getenv("OPTIMISTIC_STT_CONFIDENCE", "0.45"))
     vosk_model_path: Path = Path(
-        os.getenv("OPTIMISTIC_VOSK_MODEL", str(MODELS_DIR / "vosk-model-small-en-us-0.15"))
+        os.getenv("OPTIMISTIC_VOSK_MODEL", str(DEFAULT_VOSK_MODEL))
     )
     whisper_model_size: str = os.getenv("OPTIMISTIC_WHISPER_MODEL", "tiny.en")
     whisper_device: str = os.getenv("OPTIMISTIC_WHISPER_DEVICE", "cpu")
@@ -84,7 +97,7 @@ class OptimisticConfig:
     # Text-to-Speech
     tts_engine: str = os.getenv("OPTIMISTIC_TTS_ENGINE", "auto")  # auto | piper | pyttsx3 | espeak | mock
     piper_model_path: Path = Path(
-        os.getenv("OPTIMISTIC_PIPER_MODEL", str(MODELS_DIR / "en_US-lessac-medium.onnx"))
+        os.getenv("OPTIMISTIC_PIPER_MODEL", str(DEFAULT_PIPER_MODEL))
     )
     tts_rate: int = int(os.getenv("OPTIMISTIC_TTS_RATE", "175"))
     tts_volume: float = float(os.getenv("OPTIMISTIC_TTS_VOLUME", "0.95"))
@@ -108,7 +121,7 @@ class OptimisticConfig:
     grok_model: str = os.getenv("GROK_MODEL", "grok-2-mini")
     gemini_api_key: str = os.getenv("GEMINI_API_KEY", "")
     groq_api_key: str = os.getenv("GROQ_API_KEY", "")
-    groq_model: str = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+    groq_model: str = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")  # llama-3.3 was retired
     ollama_url: str = os.getenv("OLLAMA_URL", "http://localhost:11434")
     ollama_model: str = os.getenv("OLLAMA_MODEL", "llama3.2:3b")
 

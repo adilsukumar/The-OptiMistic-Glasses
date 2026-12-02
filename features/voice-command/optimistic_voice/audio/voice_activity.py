@@ -48,6 +48,12 @@ def normalize_utterance(
     return np.clip(samples, -1.0, 1.0)
 
 
+import os as _os
+
+SPEECH_SNR = float(_os.getenv("OPTIMISTIC_VAD_SNR", "2.0"))
+START_CHUNKS = int(_os.getenv("OPTIMISTIC_VAD_START", "2"))
+
+
 @dataclass
 class VoiceActivityDetector:
     """Adaptive energy-based VAD tuned for sensitive pickup, natural speech pauses, and non-destructive buffering."""
@@ -71,6 +77,8 @@ class VoiceActivityDetector:
     def __post_init__(self) -> None:
         self._pre_buffer = deque(maxlen=max(1, self.speech_pad_chunks))
         self._noise_floor = max(0.001, self.energy_threshold * 0.5)
+        self._loud_run = 0  # consecutive loud blocks seen while waiting for speech
+        self._recent_rms = deque(maxlen=20)  # last 2 s of block levels, for the background
 
     @property
     def is_speaking(self) -> bool:
@@ -93,6 +101,7 @@ class VoiceActivityDetector:
         self._in_speech = False
         self._just_started = False
         self._silence_count = 0
+        self._loud_run = 0
         self._pre_buffer.clear()
         self._utterance_chunks.clear()
 
@@ -112,18 +121,26 @@ class VoiceActivityDetector:
         rms = float(np.sqrt(np.mean(filtered * filtered)))
         self._last_rms = rms
 
-        # Sensitive SNR threshold: 1.50x stationary noise floor
-        dynamic_threshold = max(self.energy_threshold, self._noise_floor * 1.50)
+        # Background level = the quietest moment of the last 2 s ("minimum statistics").
+        # Speech always has small gaps, so this follows the real background even while
+        # someone talks or a fan/AC/crowd hums constantly. The old tracker only learned while
+        # nobody "spoke", so a steady noise above the threshold was treated as endless speech
+        # and the assistant sat there transcribing noise instead of listening to you.
+        self._recent_rms.append(rms)
+        if len(self._recent_rms) >= 5:
+            background = min(self._recent_rms)
+            self._noise_floor = 0.85 * self._noise_floor + 0.15 * background
+
+        # Speech must stand out from the background noise by this factor. 1.5 made every
+        # cough, fan or nearby conversation start a recording; 2.0 ignores most of that.
+        dynamic_threshold = max(self.energy_threshold, self._noise_floor * SPEECH_SNR)
 
         if not self._in_speech:
-            # Asymmetric noise-floor tracking: drops quickly in quiet, rises slowly in noise
-            if rms < self._noise_floor:
-                self._noise_floor = 0.85 * self._noise_floor + 0.15 * rms
-            else:
-                self._noise_floor = 0.98 * self._noise_floor + 0.02 * min(rms, dynamic_threshold)
-
             self._pre_buffer.append(raw)
-            if rms >= dynamic_threshold:
+            # Require two loud blocks in a row (0.2 s): a click or bump doesn't count as speech.
+            self._loud_run = self._loud_run + 1 if rms >= dynamic_threshold else 0
+            if self._loud_run >= START_CHUNKS:
+                self._loud_run = 0
                 self._in_speech = True
                 self._just_started = True
                 self._silence_count = 0

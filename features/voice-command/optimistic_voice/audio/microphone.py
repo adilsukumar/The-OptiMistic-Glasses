@@ -81,8 +81,14 @@ class MicrophoneStream:
                 # Auto-detect Bluetooth headset microphone first
                 if self.device is None or str(self.device).lower() == "auto":
                     devices = sd.query_devices()
+                    apis = sd.query_hostapis()
+
+                    def usable(dev: dict) -> bool:
+                        return (dev.get("max_input_channels", 0) > 0
+                                and "WDM-KS" not in apis[dev["hostapi"]]["name"])
+
                     for idx, dev in enumerate(devices):
-                        if dev.get("max_input_channels", 0) > 0:
+                        if usable(dev):
                             dname = dev.get("name", "").lower()
                             if any(k in dname for k in ("cosmobuds", "headset", "wh-", "buds", "airpods", "bluetooth")) and "mapper" not in dname:
                                 self.device = idx
@@ -91,7 +97,7 @@ class MicrophoneStream:
                     # If no Bluetooth, auto-detect USB microphone
                     if self.device is None or str(self.device).lower() == "auto":
                         for idx, dev in enumerate(devices):
-                            if dev.get("max_input_channels", 0) > 0:
+                            if usable(dev):
                                 dname = dev.get("name", "").lower()
                                 if ("usb" in dname or "ab13x" in dname) and "mapper" not in dname:
                                     self.device = idx
@@ -176,16 +182,33 @@ class MicrophoneStream:
             return
         if sd is None:
             raise RuntimeError("sounddevice is not installed; cannot open microphone.")
-        self._stream = sd.InputStream(
-            samplerate=self.sample_rate,
-            channels=self.channels,
-            dtype="float32",
-            blocksize=self.chunk_samples,
-            device=self.device,
-            callback=self._callback,
-        )
-        self._stream.start()
-        self._running = True
+        candidates = [self.device]
+        if self.device is not None:
+            candidates.append(None)  # Windows default microphone
+        last_error: Exception | None = None
+        for device in candidates:
+            try:
+                stream = sd.InputStream(
+                    samplerate=self.sample_rate,
+                    channels=self.channels,
+                    dtype="float32",
+                    blocksize=self.chunk_samples,
+                    device=device,
+                    callback=self._callback,
+                )
+                stream.start()
+            except Exception as exc:  # e.g. a paired Bluetooth headset that isn't connected
+                last_error = exc
+                print(f"[OptiMistic] Microphone '{self.device_name}' unavailable; trying the default one.",
+                      flush=True)
+                continue
+            self._stream = stream
+            if device != self.device:
+                self.device = device
+                self.device_name = sd.query_devices(kind="input").get("name", "Default Microphone")
+            self._running = True
+            return
+        raise RuntimeError(f"No microphone could be opened: {last_error}")
 
     def read_chunk(self, timeout: float = 0.25) -> np.ndarray | None:
         try:
